@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}IPL statistics{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'stats/style.css' %}">
+</head>
+<body style="--band: {{ band }}; --ink: {{ ink }}">
+  <header>
+    <nav>
+      <a class="home" href="{% url 'dashboard' %}">IPL in numbers</a>
+      <form action="{% url 'players' %}" role="search">
+        <input name="q" type="search" placeholder="Find a player" aria-label="Find a player" value="{{ text }}">
+      </form>
+    </nav>
+    {% block band %}{% endblock %}
+  </header>
+  <main>{% block main %}{% endblock %}</main>
+  <footer>Match data from <a href="https://cricsheet.org">Cricsheet</a>, used under the <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By licence</a>. Super overs are not counted.</footer>
+  <script src="{% static 'stats/filters.js' %}" defer></script>
+</body>
+</html>

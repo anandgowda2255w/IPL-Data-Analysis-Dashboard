@@ -1,0 +1,12 @@
+<section class="{{ kind }}">
+  <h2>{{ title }}</h2>
+  <ol class="leaders">
+    {% for r in rows %}
+    <li>
+      <a href="{% url 'player' r.player %}">{{ r.player }}</a>
+      {% if kind == "orange" %}<b>{{ r.runs }}</b><i><s style="width: {% widthratio r.runs rows.0.runs 100 %}%"></s></i><small>strike rate {{ r.strike_rate|default:"–" }}</small>
+      {% else %}<b>{{ r.wickets }}</b><i><s style="width: {% widthratio r.wickets rows.0.wickets 100 %}%"></s></i><small>economy {{ r.economy|default:"–" }}</small>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>

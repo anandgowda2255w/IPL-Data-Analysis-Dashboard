@@ -1,0 +1,85 @@
+@font-face {
+  font-family: Scoreboard;
+  src: url(fonts/barlow-condensed-600.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Orange and purple are the caps worn by the season's top batter and bowler */
+:root { --orange: #e8590c; --purple: #6d35b5; --text: #1c1c1c; --muted: #666; --rule: #e6e6e6; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: #fff; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, dd, .leaders b, .home { font-family: Scoreboard, "Arial Narrow", sans-serif; font-weight: 600; margin: 0; }
+nav, header > :not(nav) { max-width: 1080px; margin-inline: auto; }
+main, footer { max-width: 1128px; margin-inline: auto; }
+:focus-visible { outline: 3px solid #4c9aff; outline-offset: 2px; }
+
+header { background: var(--band); color: var(--ink); padding: 18px 24px 36px; }
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 40px; }
+.home { font-size: 22px; text-decoration: none; white-space: nowrap; }
+header input, header select, header button {
+  font: inherit; color: var(--ink); padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-radius: 6px; background: transparent; max-width: 100%;
+}
+header input { width: 190px; }
+header ::placeholder { color: inherit; opacity: .8; }
+header option { color: #1c1c1c; background: #fff; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+h1 { font-size: clamp(44px, 8vw, 92px); line-height: .95; text-wrap: balance; }
+.story { font-size: 19px; margin-block: 14px 0; }
+.figures { display: flex; flex-wrap: wrap; gap: 20px 56px; margin-block: 34px 0; }
+dt { font-size: 14px; }
+dd { font-size: 46px; line-height: 1.1; }
+dd small { font-size: 22px; }
+
+main { padding: 48px 24px 24px; }
+section { margin-bottom: 56px; }
+h2 { font-size: 30px; margin-bottom: 14px; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.orange { --mark: var(--orange); }
+.purple { --mark: var(--purple); }
+
+.leaders { list-style: none; margin: 0; padding: 0; }
+.leaders li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding-block: 7px; }
+.leaders a { text-decoration: none; }
+.leaders a:hover, .names a:hover { text-decoration: underline; }
+.leaders b { font-size: 24px; line-height: 1.1; text-align: right; }
+.leaders i { align-self: center; }
+.leaders s { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--mark); }
+.leaders small { color: var(--muted); padding-left: 16px; text-align: right; min-width: 130px; }
+.leaders li:first-child a, .leaders li:first-child b { font-size: 30px; font-family: Scoreboard, sans-serif; font-weight: 600; line-height: 1.1; }
+
+.trend { width: 100%; overflow: visible; }
+.trend line { stroke: var(--rule); }
+.trend text { font-size: 14px; fill: var(--muted); }
+.trend path { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.trend circle { fill: var(--text); stroke: #fff; stroke-width: 2; }
+.trend rect { fill: transparent; }
+.trend .value { font-size: 17px; font-weight: 600; fill: var(--text); opacity: 0; paint-order: stroke; stroke: #fff; stroke-width: 5; }
+.trend a:is(:hover, :focus-visible, .chosen, :first-of-type, :last-of-type) .value { opacity: 1; }
+.trend a:is(:hover, .chosen) circle { fill: var(--orange); r: 7px; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 14px; font-weight: 400; color: var(--muted); }
+th, td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--rule); }
+.track { width: 34%; }
+.career .track { width: 26%; }
+.track i { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--mark, var(--text)); }
+
+.names { columns: 180px; padding: 0; list-style: none; }
+.names a { text-decoration: none; }
+.empty { font-size: 19px; }
+footer { padding: 0 24px 48px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .columns { grid-template-columns: 1fr; gap: 0; }
+  nav { margin-bottom: 28px; }
+  header input { width: 140px; }
+  .figures { gap: 16px 32px; }
+  dd { font-size: 36px; }
+  .track { display: none; }
+  .trend text { font-size: 26px; }
+  .trend .value { font-size: 30px; }
+  .trend a:nth-of-type(even) text:not(.value), .trend a:nth-of-type(4n+3) text:not(.value) { display: none; }
+}

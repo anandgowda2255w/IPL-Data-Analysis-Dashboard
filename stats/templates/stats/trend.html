@@ -1,0 +1,12 @@
+<svg class="trend" viewBox="0 0 {{ trend.width }} {{ trend.height }}" role="group" aria-label="Average first-innings score by season">
+  {% for l in trend.lines %}<line x1="44" x2="{{ trend.width }}" y1="{{ l.y }}" y2="{{ l.y }}"/><text x="32" y="{{ l.y }}" dy="5" text-anchor="end">{{ l.value }}</text>{% endfor %}
+  <path d="{{ trend.path }}"/>
+  {% for p in trend.points %}
+  <a href="{{ p.url }}" aria-label="{{ p.season }}: {{ p.value }} runs"{% if p.season == filters.season %} class="chosen"{% endif %}>
+    <rect x="{{ p.x }}" y="0" width="{{ trend.slot }}" height="{{ trend.height }}" transform="translate(-{{ trend.half }})"/>
+    <circle cx="{{ p.x }}" cy="{{ p.y }}" r="5"/>
+    <text class="value" x="{{ p.x }}" y="{{ p.y }}" dy="-14" text-anchor="middle">{{ p.value }}</text>
+    <text x="{{ p.x }}" y="{{ trend.height }}" dy="-6" text-anchor="middle">{{ p.season }}</text>
+  </a>
+  {% endfor %}
+</svg>

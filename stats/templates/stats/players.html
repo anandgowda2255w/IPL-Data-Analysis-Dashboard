@@ -1,0 +1,7 @@
+{% extends "stats/base.html" %}
+{% block title %}Players{% endblock %}
+{% block band %}<h1>{% if text %}Players matching “{{ text }}”{% else %}All players{% endif %}</h1>{% endblock %}
+{% block main %}
+{% if found %}<ul class="names">{% for n in found %}<li><a href="{% url 'player' n %}">{{ n }}</a></li>{% endfor %}</ul>
+{% else %}<p class="empty">No player by that name. Names use initials, like “V Kohli”, so try only the surname.</p>{% endif %}
+{% endblock %}

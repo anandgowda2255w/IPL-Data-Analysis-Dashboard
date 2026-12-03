@@ -1,0 +1,30 @@
+{% extends "stats/base.html" %}
+{% load humanize %}
+{% block title %}{{ name }}{% endblock %}
+{% block band %}
+<h1>{{ name }}</h1>
+<dl class="figures">
+  {% if batting.runs %}<div><dt>Runs</dt><dd>{{ batting.runs|intcomma }}</dd></div>
+  <div><dt>Highest score</dt><dd>{{ batting.best }}</dd></div>
+  <div><dt>Strike rate</dt><dd>{{ batting.strike_rate|default:"–" }}</dd></div>{% endif %}
+  {% if bowling.wickets %}<div><dt>Wickets</dt><dd>{{ bowling.wickets }}</dd></div>
+  <div><dt>Economy</dt><dd>{{ bowling.economy|default:"–" }}</dd></div>{% endif %}
+</dl>
+{% endblock %}
+{% block main %}
+<section>
+  <h2>Season by season</h2>
+  <table class="career">
+    <thead><tr><th>Season</th><th>Runs</th><th class="track"></th><th>Strike rate</th><th>Wickets</th><th class="track"></th><th>Economy</th></tr></thead>
+    <tbody>
+    {% for s in seasons %}
+      <tr><td><a href="{% url 'dashboard' %}?season={{ s.season }}">{{ s.season }}</a></td>
+        <td>{% if s.batting %}{{ s.batting.runs }}{% else %}–{% endif %}</td><td class="track orange"><i style="width: {% widthratio s.batting.runs|default:0 most_runs 100 %}%"></i></td>
+        <td>{{ s.batting.strike_rate|default:"–" }}</td>
+        <td>{% if s.bowling %}{{ s.bowling.wickets }}{% else %}–{% endif %}</td><td class="track purple"><i style="width: {% widthratio s.bowling.wickets|default:0 most_wickets 100 %}%"></i></td>
+        <td>{{ s.bowling.economy|default:"–" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

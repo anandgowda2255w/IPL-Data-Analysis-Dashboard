@@ -1,0 +1,71 @@
+{% extends "stats/base.html" %}
+{% load humanize %}
+{% block title %}{{ filters.team|default:"IPL" }} {{ filters.season|default:"" }} statistics{% endblock %}
+
+{% block band %}
+<form class="filters" id="filters">
+  <select name="team" aria-label="Team">
+    <option value="">All teams</option>
+    {% for t in teams %}<option {% if t == filters.team %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select>
+  <select name="season" aria-label="Season">
+    <option value="">All seasons</option>
+    {% for s in seasons %}<option {% if s == filters.season %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <noscript><button>Show</button></noscript>
+</form>
+<h1>{{ filters.team|default:"Every team" }}{% if filters.season %}, {{ filters.season }}{% endif %}</h1>
+<p class="story">
+  {% if filters.season and final %}{{ final.winner }} won the {{ filters.season }} final{% if final.win_by_runs %} by {{ final.win_by_runs }} run{{ final.win_by_runs|pluralize }}{% elif final.win_by_wickets %} by {{ final.win_by_wickets }} wicket{{ final.win_by_wickets|pluralize }}{% endif %}.
+  {% elif titles %}Champions in {{ titles|join:", " }}.
+  {% elif filters.team %}No title yet.
+  {% else %}{{ seasons|length }} seasons, {{ seasons|last }} to {{ seasons|first }}.{% endif %}
+</p>
+{% if summary.played %}
+<dl class="figures">
+  <div><dt>{% if filters.team %}Won{% else %}Matches{% endif %}</dt><dd>{% if filters.team %}{{ summary.won }}<small> of {{ summary.played }}</small>{% else %}{{ summary.played|intcomma }}{% endif %}</dd></div>
+  <div><dt>Highest total</dt><dd>{{ summary.highest.runs }}<small> in {{ summary.highest.match.season }}</small></dd></div>
+  <div><dt>Sixes</dt><dd>{{ summary.sixes|intcomma }}</dd></div>
+  {% if not filters.team %}<div><dt>Won by the chasing side</dt><dd>{{ summary.chase_rate|floatformat:0 }}%</dd></div>{% endif %}
+</dl>
+{% endif %}
+{% endblock %}
+
+{% block main %}
+{% if not summary.played %}
+<p class="empty">{{ filters.team }} didn’t play in {{ filters.season }}. <a href="{{ every_season }}">See every season</a>.</p>
+{% else %}
+<div class="columns">
+  {% include "stats/leaders.html" with title="Most runs" kind="orange" rows=leaders.batting %}
+  {% include "stats/leaders.html" with title="Most wickets" kind="purple" rows=leaders.bowling %}
+</div>
+{% endif %}
+
+<section>
+  <h2>Average score batting first</h2>
+  {% include "stats/trend.html" %}
+</section>
+
+{% if records %}
+<section>
+  <h2>{% if filters.team %}Against each team{% else %}Who wins most often{% endif %}</h2>
+  <table class="records">
+    <thead><tr><th>Team</th><th>Won</th><th>Lost</th><th>Win rate</th><th class="track"></th></tr></thead>
+    <tbody>
+    {% for r in records %}
+      <tr><td>{{ r.team }}</td><td>{{ r.won }}</td><td>{{ r.lost }}</td><td class="rate">{{ r.rate }}%</td>
+        <td class="track"><i style="width: {{ r.rate }}%"></i></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="downloads">
+  <h2>Take the data with you</h2>
+  <p>These files match your filters and open in Excel or Power BI:
+    <a href="{% url 'export' 'matches' %}{{ filters.url }}">matches</a>,
+    <a href="{% url 'export' 'batting' %}{{ filters.url }}">batting</a> and
+    <a href="{% url 'export' 'bowling' %}{{ filters.url }}">bowling</a>.</p>
+</section>
+{% endblock %}
