@@ -1,4 +1,6 @@
-# IPL in numbers
+# IPL Data Analysis Dashboard
+
+IPLデータ分析ダッシュボード
 
 A dashboard of every Indian Premier League season from 2008 to 2026. Pick a team and the page takes on its colours.
 
