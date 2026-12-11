@@ -34,3 +34,11 @@ class SiteTests(TestCase):
     def test_export_follows_the_filters(self):
         rows = self.client.get(reverse("export", args=["batting"]), {"season": "2016"}).content.decode().splitlines()
         self.assertTrue(rows[1].startswith("V Kohli,113,973"))
+
+
+    def test_season_remains_visible_before_its_final(self):
+        queries.finals()[2016].delete()
+        self.assertNotIn(2016, queries.finals())
+        response = self.client.get(reverse("dashboard"), {"season": "2016"})
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNone(response.context["final"])
