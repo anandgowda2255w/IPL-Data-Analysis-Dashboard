@@ -18,9 +18,9 @@ def page(request, template: str, filters: Filters, context: dict):
 def dashboard(request):
     filters = Filters.from_query(request.GET)
     finals = queries.finals()
-    if filters.season and filters.season not in finals:
+    seasons = list(Match.objects.order_by('season').values_list('season', flat=True).distinct())
+    if filters.season and filters.season not in seasons:
         return redirect(f"{request.path}{filters.url(season=None)}")
-    seasons = sorted(finals)
     trend = season_chart(seasons, queries.first_innings(filters.team))
     for point in trend.get("points", []):
         point["url"] = filters.url(season=None if point["season"] == filters.season else point["season"])

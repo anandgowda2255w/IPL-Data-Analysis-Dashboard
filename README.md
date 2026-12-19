@@ -52,3 +52,5 @@ Run the tests with `python manage.py test`.
 The match data comes from [Cricsheet](https://cricsheet.org), through [ipl-data-analysis](https://github.com/AryanRanebit/ipl-data-analysis), and is available under the [ODC Attribution License](data/LICENSE.txt). It was summed into one row per player and match. Super overs are not counted, and matches decided by one have no winner here.
 
 The Barlow Condensed font is under the [SIL Open Font License](stats/static/stats/fonts/LICENSE).
+
+Season titles use confirmed final match IDs from Cricsheet in `stats/final_matches.py`. Add the official match ID when a new final is played. In-progress seasons remain available for analysis.

@@ -3,6 +3,7 @@ from collections import Counter
 
 from django.db.models import Avg, Count, F, Max, Q, Sum
 
+from .final_matches import FINAL_MATCH_IDS
 from .filters import Filters
 from .models import Batting, Bowling, Innings, Match
 
@@ -12,8 +13,8 @@ def ratio(a, b, times=1) -> float | None:
 
 
 def finals() -> dict[int, Match]:
-    """The last match of each season."""
-    return {m.season: m for m in Match.objects.order_by("date", "id")}
+    """Completed finals present in the imported data."""
+    return {m.season: m for m in Match.objects.filter(pk__in=FINAL_MATCH_IDS.values()).exclude(winner="")}
 
 
 def batters(q: Q):
